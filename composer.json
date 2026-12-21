@@ -26,7 +26,7 @@
         "illuminate/support": "^12.0",
         "illuminate/http": "^12.0",
         "illuminate/cache": "^12.0",
-        "stripe/stripe-php": "^19.0|^20.0"
+        "stripe/stripe-php": "^24.0.0"
     },
     "autoload": {
         "psr-4": {

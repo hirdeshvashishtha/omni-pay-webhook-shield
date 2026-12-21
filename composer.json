@@ -1,7 +1,18 @@
 {
     "name": "hirdeshvashishtha/omni-pay-webhook-shield",
-    "description": "Enterprise multi-gateway payment webhook signature verifier and Redis atomic idempotency shield for Laravel (Razorpay, SBIePay, Cashfree, PayU, Stripe).",
-    "keywords": ["laravel", "payment-gateway", "webhook", "idempotency", "razorpay", "sbiepay", "cashfree", "stripe", "fintech", "security"],
+    "description": "Laravel webhook signature verification and cache-backed duplicate suppression",
+    "keywords": [
+        "laravel",
+        "payment-gateway",
+        "webhook",
+        "idempotency",
+        "razorpay",
+        "sbiepay",
+        "cashfree",
+        "stripe",
+        "fintech",
+        "security"
+    ],
     "license": "MIT",
     "authors": [
         {
@@ -11,10 +22,11 @@
         }
     ],
     "require": {
-        "php": "^8.2|^8.3",
-        "illuminate/support": "^10.0|^11.0",
-        "illuminate/http": "^10.0|^11.0",
-        "illuminate/cache": "^10.0|^11.0"
+        "php": "^8.2",
+        "illuminate/support": "^12.0",
+        "illuminate/http": "^12.0",
+        "illuminate/cache": "^12.0",
+        "stripe/stripe-php": "^19.0|^20.0"
     },
     "autoload": {
         "psr-4": {
@@ -29,5 +41,20 @@
         }
     },
     "minimum-stability": "stable",
-    "prefer-stable": true
+    "prefer-stable": true,
+    "require-dev": {
+        "larastan/larastan": "^3.0",
+        "orchestra/testbench": "^10.0",
+        "pestphp/pest": "^3.0"
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    }
 }

@@ -1,3 +1,5 @@
+> **Development status:** The default branch currently contains configuration and a Composer manifest, but no `src/` implementation. The middleware and service provider described below are not available yet. Do not use this package for live payment processing until implementation and security tests are complete.
+
 # Omni-Pay Webhook Shield 🛡️💳
 
 **PHP 8.2+ | Laravel 10/11 | Fintech HMAC-SHA256 & Idempotency | MIT License**
@@ -23,3 +25,7 @@ Route::post('/webhooks/razorpay', [PaymentWebhookController::class, 'handleRazor
 Route::post('/webhooks/sbiepay', [PaymentWebhookController::class, 'handleSbiEpay'])
     ->middleware('webhook.shield:sbiepay');
 ```
+
+## Verification needed
+
+Add the provider and middleware, validate each gateway's signature against its official specification, and test replay protection, concurrent requests and retry behavior in a sandbox. The CI provider check will fail until the provider is implemented.
